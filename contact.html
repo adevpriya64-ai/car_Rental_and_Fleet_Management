@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us | Amirtha Car Rental</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <!-- Page CSS -->
+  <style>
+    /* ===== HERO ===== */
+    .contact-hero {
+      background: linear-gradient(135deg,#0a2540,#163f52);
+      color: #fff;
+      padding: 90px 20px;
+      text-align: center;
+    }
+
+    .contact-hero h1 {
+      font-size: 42px;
+      font-weight: 700;
+    }
+
+    .contact-hero p {
+      color: #d6e3f0;
+      max-width: 700px;
+      margin: 15px auto 0;
+      font-size: 18px;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-section {
+      padding: 60px 0;
+      background: #f7f9fc;
+    }
+
+    .contact-card {
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      height: 60%;
+    }
+
+    .contact-card h4 {
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: #0a2540;
+    }
+
+    .contact-card input,
+    .contact-card textarea {
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .contact-card textarea {
+      resize: none;
+    }
+
+    .btn-send {
+      background: linear-gradient(135deg,#ffb703,#ffa200);
+      border: none;
+      padding: 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    .btn-send:hover {
+      opacity: 0.9;
+    }
+
+    /* ===== INFO BOXES ===== */
+    .info-box {
+      background: #fff;
+      padding: 18px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      font-size: 15px;
+    }
+
+    /* ===== MAP ===== */
+    .map-box iframe {
+      width: 110%;
+      height: 260px;
+      border-radius: 12px;
+      border: none;
+      margin-top: 30px;
+    }
+
+    /* ===== CHAT ===== */
+    .chat-toggle {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 55px;
+      height: 55px;
+      background: #ffb703;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      z-index: 999;
+    }
+
+    .chat-box {
+      position: fixed;
+      bottom: 90px;
+      right: 25px;
+      width: 320px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .chat-header {
+      background: #0a2540;
+      color: #fff;
+      padding: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .chat-body {
+      padding: 12px;
+      height: 200px;
+      background: #f7f9fc;
+      overflow-y: auto;
+    }
+
+    .bot-msg, .user-msg {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+    .bot-msg { background: #e9edf3; }
+    .user-msg { background: #ffb703; margin-left: auto; }
+
+    .chat-footer {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-footer input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      outline: none;
+    }
+
+    .chat-footer button {
+      background: #ffb703;
+      border: none;
+      padding: 0 16px;
+      font-weight: 600;
+    }
+
+    @media(max-width:768px){
+      .contact-hero h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================= TOP BAR ================= -->
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <h4 class="logo"><b>Amirtha Car Rental</b></h4>
+    <span class="menu-icon" onclick="openMenu()">☰</span>
+  </div>
+</header>
+
+<!-- ================= SIDE MENU ================= -->
+<nav id="sideMenu" class="side-menu">
+  <span class="close-btn" onclick="closeMenu()">×</span>
+  <a href="index.html">Home Page 1</a>
+  <a href="home-alt.html">Home Page 2</a>
+  <a href="about.html">About Us</a>
+  <a href="fleet.html">Fleet Management</a>
+  <a href="services.html">Services</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <h1>Contact Us</h1>
+  <p>
+    We’re here to help you with bookings, fleet services,
+    and customer support across Tamil Nadu.
+  </p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- FORM -->
+      <div class="col-lg-6">
+        <div class="contact-card">
+          <h4>Send Us a Message</h4>
+          <input class="form-control mb-3" placeholder="Your Name">
+          <input class="form-control mb-3" placeholder="Your Email">
+          <textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
+          <button class="btn-send">Send Message</button>
+        </div>
+      </div>
+       <!-- INFO -->
+      <div class="col-lg-6">
+        <div class="contact-card">
+
+          <h4>Contact Information</h4>
+
+          <div class="info-box">📍 Madurai, Tamil Nadu</div>
+          <div class="info-box">📞 +91 98765 43210</div>
+          <div class="info-box">✉ amirthacarrental@gmail.com</div>
+
+          <div class="info-box">
+            <strong>Business Hours</strong><br>
+            Mon – Sat: 9:00 AM – 8:00 PM<br>
+            Sunday: Emergency bookings only
+          </div>
+
+      <div class="map-box">
+            <iframe
+              src="https://www.google.com/maps?q=Madurai&output=embed"
+              loading="lazy">
+            </iframe>
+          </div>
+
+     
+          
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<div class="chat-toggle" onclick="toggleChat()">💬</div>
+
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    Live Chat
+    <span style="cursor:pointer" onclick="toggleChat()">×</span>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="bot-msg">👋 Hi! How can we help you?</div>
+  </div>
+  <div class="chat-footer">
+    <input id="chatInput" placeholder="Type a message">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+function toggleChat(){
+  const box = document.getElementById("chatBox");
+  box.style.display = box.style.display === "flex" ? "none" : "flex";
+}
+
+function sendMessage(){
+  const input = document.getElementById("chatInput");
+  if(!input.value.trim()) return;
+
+  const chatBody = document.getElementById("chatBody");
+  const user = document.createElement("div");
+  user.className = "user-msg";
+  user.innerText = input.value;
+  chatBody.appendChild(user);
+
+  input.value = "";
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  setTimeout(()=>{
+    const bot = document.createElement("div");
+    bot.className = "bot-msg";
+    bot.innerText = "Thanks! Our team will contact you shortly 😊";
+    chatBody.appendChild(bot);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  },700);
+}
+</script>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-column">
+      <h4>Amirtha Car Rental</h4>
+      <p>Reliable, affordable and premium car rental & fleet management solutions.</p>
+    </div>
+
+    <div class="footer-column">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home page 1</a></li>
+        <li><a href="home-alt.html">Home Page 2</li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="fleet.html">Our fleet</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Our Fleet</h4>
+      <ul>
+        <li><a href="sedans.html">Sedans</a></li>
+        <li><a href="suvs.html">SUVs</a></li>
+        <li><a href="luxury.html">Luxury Cars</a></li>
+        <li><a href="commercial.html">Commercial Vehicles</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Contact</h4>
+      <p>📍 Madurai, Tamil Nadu</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉ amirthacarrental@gmail.com</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Amirtha Car Rental & Fleet Management
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>

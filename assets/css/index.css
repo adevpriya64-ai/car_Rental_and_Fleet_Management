@@ -1,0 +1,504 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f4f7fb;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* MENU BUTTON */
+.menu-btn {
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+.menu-icon {
+  font-size: 26px;
+  cursor: pointer;
+  user-select: none;
+   position: absolute;
+  right: 20px;
+  top: 16px;
+  font-size: 26px;
+  cursor: pointer;
+}
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+/* RIGHT SIDE MENU */
+.side-menu {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  right: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.4s;
+  padding-top: 60px;
+  z-index: 800;
+}
+
+.side-menu a {
+  padding: 12px 30px;
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.side-menu a:hover {
+  background-color: #f0ad4e;
+  color: #000;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  font-size: 30px;
+  cursor: pointer;
+  color: white;
+}
+
+/* ================= HERO ================= */
+.hero-home {
+  min-height: 90vh;
+
+  /* Background image with soft overlay */
+  background: 
+    linear-gradient(
+      rgba(0, 0, 0, 0.45),
+      rgba(0, 0, 0, 0.45)
+    ),
+    url("../images/hero-car.jpg");
+
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  /* Layout */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  padding: 20px;
+}
+.hero-content h1 {
+  font-size: 42px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.hero-content p {
+  color: #ddd;
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+/* Booking Form */
+.booking-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.booking-form input,
+.booking-form button {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: none;
+}
+
+.booking-form input {
+  min-width: 160px;
+}
+
+.booking-form button {
+  background: #1abc9c;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.booking-form button:hover {
+  background: #159a80;
+}
+
+/* ================= TRUST ================= */
+.trust-section {
+  padding: 60px 20px;
+  background: #fff;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.trust-card {
+  background: #f8f9fc;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+  transition: 0.3s;
+}
+
+.trust-card:hover {
+  transform: translateY(-6px);
+}
+
+/* ================= SECTION COMMON ================= */
+section h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+/* ================= SERVICES ================= */
+.services-section {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #eef2f7, #ffffff);
+}
+
+.services-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.service-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+}
+
+.service-card h4 {
+  margin-bottom: 10px;
+}
+
+/* ================= FLEET ================= */
+.fleet-section-home {
+  padding: 80px 20px;
+  background: #fff;
+}
+
+.fleet-grid {
+  max-width: 900px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.fleet-box {
+  background: linear-gradient(135deg, #203a43, #2c5364);
+  color: #fff;
+  padding: 30px;
+  text-align: center;
+  border-radius: 14px;
+  font-size: 20px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.fleet-box:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #1abc9c, #16a085);
+}
+/* ================= FLEET HERO ================= */
+.fleet-hero {
+  min-height: 80vh;
+  background: linear-gradient(
+    135deg,
+    #0f2027,
+    #203a43,
+    #2c5364
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.fleet-hero-content {
+  max-width: 800px;
+  color: #fff;
+}
+
+.fleet-hero-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.fleet-hero-content p {
+  font-size: 1.2rem;
+  opacity: 0.95;
+  margin-bottom: 30px;
+}
+
+/* ================= BUTTON ================= */
+.fleet-btn {
+  background: #ffb703;
+  color: #000;
+  padding: 14px 32px;
+  font-weight: 600;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.fleet-btn:hover {
+  background: #ffa000;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* ================= INFO CARDS ================= */
+.info-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-6px);
+}
+
+.info-card h5 {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .fleet-hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .fleet-hero-content p {
+    font-size: 1rem;
+  }
+}
+
+
+/* ================= HOW ================= */
+.how-section {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #f4f7fb, #ffffff);
+}
+
+.how-grid {
+  max-width: 900px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.how-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* ================= CTA ================= */
+.cta-home {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #0f2027, #203a43);
+  color: #fff;
+  text-align: center;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 30px;
+  text-decoration: none;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+.primary-btn {
+  background: #1abc9c;
+  color: #fff;
+}
+
+.secondary-btn {
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.primary-btn:hover {
+  background: #159a80;
+}
+
+.secondary-btn:hover {
+  background: #fff;
+  color: #111;
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+  background: #111;
+  color: #ccc;
+  padding: 50px 20px;
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.site-footer h4 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.site-footer a {
+  color: #aaa;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: #1abc9c;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 14px;
+  color: #777;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 30px;
+  }
+
+  .booking-form {
+    flex-direction: column;
+  }
+}
+.top-bar {
+  height: 60px;
+  background: #ffffff;
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 👈 THIS IS THE KEY */
+  padding: 0 20px;
+  position: relative;
+  z-index: 1000;
+}
+
+/* MENU BUTTON */
+.menu-btn {
+  font-size: 26px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+.menu-icon {
+  font-size: 26px;
+  cursor: pointer;
+  user-select: none;
+   position: absolute;
+  right: 20px;
+  top: 16px;
+  font-size: 26px;
+  cursor: pointer;
+}
+.top-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+/* RIGHT SIDE MENU */
+.side-menu {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  top: 0;
+  right: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.4s;
+  padding-top: 60px;
+  z-index: 800;
+}
+
+.side-menu a {
+  padding: 12px 30px;
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.side-menu a:hover {
+  background-color: #f0ad4e;
+  color: #000;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  font-size: 30px;
+  cursor: pointer;
+  color: rgb(7, 7, 7);
+}
+.stats-section, .features-section, .business-section, .cta-section {
+  padding: 60px 10%;
+}
+
