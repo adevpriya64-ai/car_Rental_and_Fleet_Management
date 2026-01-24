@@ -1,0 +1,764 @@
+/* ================= ROOT & GLOBAL ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: #f8fafc;
+  color: #0a2540;
+  line-height: 1.6;
+}
+
+/* ================= HEADER ================= */
+.top-bar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+  z-index: 2000;
+}
+
+.top-bar-inner {
+  max-width: 1200px;
+  margin: auto;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2400f3;
+  letter-spacing: 0.3px;
+}
+
+/* ================= NAV ================= */
+.main-nav {
+  display: flex;
+  gap: 26px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  color: #0a2540;
+  position: relative;
+  padding-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+  color: #007cf0;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(135deg,#007cf0,#00dfd8);
+  transition: width 0.3s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after {
+  width: 100%;
+}
+
+/* ================= RESPONSIVE NAV ================= */
+@media (max-width: 768px) {
+  .top-bar-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+}
+
+main {
+  margin-top: 90px;
+}
+/* ================= HERO SECTION ================= */
+.hero-home {
+  position: relative;
+  min-height: 90vh;
+  background: url("assets/images/hero-car.jpg") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+.hero-content p {
+  font-size: 18px;
+  opacity: 0.95;
+  margin-bottom: 18px;
+}
+
+/* ================= BUTTON ================= */
+.get-book-btn {
+  margin-top: 15px;
+  padding: 15px 34px;
+  background: linear-gradient(135deg,#007cf0,#00dfd8);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.get-book-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,212,255,0.4);
+    }
+
+.get-book-btn:active {
+  transform: translateY(0);
+}
+
+/* ================= MODAL ================= */
+.booking-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.booking-modal.active {
+  display: flex;
+}
+
+.booking-box {
+  background: #ffffff;
+  width: 90%;
+  max-width: 500px;
+  padding: 32px;
+  border-radius: 14px;
+  position: relative;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+  animation: scaleIn 0.4s ease;
+}
+
+.booking-box input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 15px;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.booking-box input:focus {
+  outline: none;
+  border-color: #007cf0;
+  box-shadow: 0 0 0 3px rgba(0,124,240,0.15);
+}
+
+.booking-box button {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg,#007cf0,#00dfd8);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.booking-box button:hover {
+  box-shadow: 0 10px 25px rgba(0,124,240,0.4);
+}
+
+.close-modal {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  cursor: pointer;
+  color: #555;
+}
+
+.close-modal:hover {
+  color: #000;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ================= MOBILE HERO ================= */
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 36px;
+  }
+.hero-home {
+        min-height: 80vh;
+      }
+  .hero-content p {
+    font-size: 16px;
+  }
+}
+  /* ================= HERO SECTION ================= */
+.hero-home {
+  position: relative;
+  min-height: 90vh;
+  background: url("assets/images/hero-car.jpg") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+/* Dark overlay for readability */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(8, 24, 48, 0.85),
+    rgba(8, 24, 48, 0.65)
+  );
+  z-index: 2;
+}
+
+/* Content */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.hero-content h1 {
+  font-size: 52px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+.hero-subtitle {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  opacity: 0.95;
+}
+
+.hero-desc {
+  font-size: 16px;
+  opacity: 0.85;
+  margin-bottom: 30px;
+}
+
+/* Button */
+.get-book-btn {
+  padding: 14px 36px;
+  border-radius: 30px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  box-shadow: 0 12px 30px rgba(0, 114, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+.get-book-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 45px rgba(0, 114, 255, 0.6);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+  .hero-content h1 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-home {
+    min-height: 80vh;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+  }
+
+  .hero-desc {
+    font-size: 14px;
+  }
+}
+* {
+      font-family: "Poppins", sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* ========== THEME VARIABLES ========== */
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0a2540;
+      --text-muted: #5a6b7b;
+      --header-bg: #ffffff;
+      --footer-bg: #0a2540;
+    }
+
+    body.dark-mode {
+      --bg-main: #0b1220;
+      --bg-card: #111827;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --header-bg: #020617;
+      --footer-bg: #020617;
+    }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+
+    /* ================= HEADER ================= */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--header-bg);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      z-index: 2000;
+    }
+
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      position: relative;
+    }
+
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg,#007cf0,#00dfd8);
+      transition: 0.3s;
+    }
+
+    .main-nav a:hover::after,
+    .main-nav a.active::after {
+      width: 100%;
+    }
+
+    /* ===== Theme Toggle Button ===== */
+    .theme-toggle {
+      border: none;
+      background: linear-gradient(135deg,#007cf0,#00dfd8);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    main {
+      margin-top: 90px;
+    }
+
+    /* ================= HERO ================= */
+    .hero-alt {
+      padding: 60px 20px;
+      text-align: center;
+      background: var(--bg-card);
+    }
+
+    .hero-alt p {
+      color: var(--text-muted);
+    }
+
+    .hero-home {
+      min-height: 90vh;
+      background:
+        linear-gradient(rgba(10,37,64,0.85), rgba(10,37,64,0.7)),
+        url("assets/images/car.jpg") center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      color: #fff;
+    }
+
+    .hero-content h1 {
+      font-size: 52px;
+      font-weight: 700;
+    }
+
+    .get-book-btn {
+      margin-top: 25px;
+      padding: 14px 34px;
+      background: linear-gradient(135deg,#007cf0,#00dfd8);
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      font-size: 16px;
+    }
+
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--footer-bg);
+      color: #fff;
+      padding: 60px 20px 20px;
+    }
+
+    .footer-column ul li a {
+      color: #cfd8e3;
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      .top-bar-inner {
+        flex-direction: column;
+      }
+      .hero-content h1 {
+        font-size: 36px;
+      }
+    }
+    /* =============================== FOOTER STYLES ================================ */
+.site-footer {
+  background: linear-gradient(135deg, #0f2027, #203a43);
+  color: #fff;
+  padding: 50px 20px 0;
+  margin-top: 80px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.footer-column h4 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.footer-column p {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.footer-column ul li a:hover {
+  color: #fbc531;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+  background: rgba(0,0,0,0.3);
+  font-size: 13px;
+}
+/* ================= TRUST SECTION ================= */
+.trust-section {
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #0a2540, #06162a);
+}
+
+.trust-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.trust-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  padding: 30px 20px;
+  border-radius: 16px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.trust-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.4);
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-card {
+    font-size: 16px;
+    padding: 25px 15px;
+  }
+}
+
+/* ================= BUSINESS SECTION ================= */
+.business-section {
+  padding: 80px 20px;
+  background: #f7f9fc;
+  text-align: center;
+}
+
+body.dark-mode .business-section {
+  background: #0b1220;
+  color: #ffffff;
+}
+
+.business-section h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.business-section p {
+  max-width: 700px;
+  margin: 0 auto 35px;
+  font-size: 17px;
+  opacity: 0.85;
+}
+
+.business-list {
+  list-style: none;
+  padding: 0;
+  max-width: 800px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.business-list li {
+  background: #ffffff;
+  padding: 18px 22px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+}
+
+body.dark-mode .business-list li {
+  background: #121c2f;
+}
+
+.business-list li:hover {
+  transform: translateY(-4px);
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .business-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .business-section h2 {
+    font-size: 28px;
+  }
+
+  .business-section p {
+    font-size: 15px;
+  }
+
+  .business-list li {
+    font-size: 15px;
+    padding: 16px;
+  }
+}
+/* ================= FOOTER ================= */
+.site-footer {
+  background: #020617;
+  color: #cbd5f5;
+  padding: 70px 20px 20px;
+  font-size: 15px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 35px;
+}
+
+/* Footer Columns */
+.footer-column h4 {
+  color: #ffffff;
+  font-size: 17px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.footer-column p {
+  line-height: 1.7;
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+/* Footer Links */
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  text-decoration: none;
+  color: #cbd5f5;
+  transition: color 0.3s, padding-left 0.3s;
+}
+
+.footer-column ul li a:hover {
+  color: #38bdf8;
+  padding-left: 6px;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.7;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 15px;
+}
+
+/* ================= MOBILE IMPROVEMENTS ================= */
+@media (max-width: 576px) {
+  .site-footer {
+    text-align: center;
+  }
+
+  .footer-column ul li a:hover {
+    padding-left: 0;
+  }
+}
+
+/* ================= DARK MODE SUPPORT ================= */
+body.dark-mode .site-footer {
+  background: #020617;
+  color: #e2e8f0;
+}
+
+body.dark-mode .footer-column ul li a {
+  color: #cbd5f5;
+}
+
+body.dark-mode .footer-column ul li a:hover {
+  color: #38bdf8;
+}

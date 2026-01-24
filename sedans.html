@@ -3,90 +3,184 @@
 <head>
   <meta charset="UTF-8">
   <title>Sedans | Amirtha Car Rental</title>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Rent comfortable and fuel-efficient sedan cars from Amirtha Car Rental. Perfect for city travel, business trips and families.">
-  <link rel="stylesheet" href="assets/css/main.css">
+  <meta name="description" content="Comfortable and fuel-efficient sedan rentals">
+
+  <link rel="stylesheet" href="assets/css/main1.css">
+  <style>
+/* ===== HERO ===== */
+.page-hero {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #fff;
+  padding: 90px 20px;
+  text-align: center;
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+/* ===== FLEET GRID ===== */
+.fleet-section {
+  padding: 70px 0;
+}
+
+.section-title {
+  text-align: center;
+  max-width: 700px;
+  margin: auto auto 50px;
+}
+
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.fleet-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0,0,0,.12);
+  transition: transform .3s;
+}
+
+.fleet-card:hover {
+  transform: translateY(-6px);
+}
+
+.fleet-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.fleet-info {
+  padding: 20px;
+}
+
+.price {
+  display: block;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+/* ===== DARK MODE ===== */
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --card-bg: #ffffff;
+}
+
+body.dark {
+  --bg: #0b1220;
+  --text: #e5e7eb;
+  --card-bg: #111827;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+</style>
 </head>
-
 <body>
-
-<!-- ================= TOP BAR ================= -->
+<!-- ================= HEADER ================= -->
 <header class="top-bar">
-  <h2>Amirtha Car Rental</h2>
-  <span class="menu-icon" onclick="openMenu()">☰</span>
-</header>
+  <div class="top-bar-inner d-flex align-items-center justify-content-between px-4 py-3">
 
-<!-- ================= SIDE MENU ================= -->
+    <div class="logo fw-bold fs-5">Amirtha Car Rental</div>
+
+    <nav class="main-nav d-none d-md-flex">
+      <a href="index.html">Home</a>
+      <a href="home-alt.html">Home 2</a>
+      <a href="about.html">About</a>
+      <a href="fleet.html">Our Fleet</a>
+      <a href="services.html">Services</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+
+    <button id="themeToggle" class="theme-toggle">
+      <i class="bi bi-moon-fill"></i>
+    </button>
+
+  </div>
+</header>
+<!-- ================= MOBILE MENU ================= -->
 <nav id="sideMenu" class="side-menu">
   <span class="close-btn" onclick="closeMenu()">×</span>
-  <a href="index.html">Home Page 1</a>
-  <a href="home-alt.html">Home Page 2</a>
-  <a href="about.html">About Us</a>
+  <a href="index.html">Home 1</a>
+  <a href="home-alt.html">Home 2</a>
+  <a href="about.html">About</a>
+  <a href="fleet.html">Fleet</a>
   <a href="services.html">Services</a>
   <a href="contact.html">Contact</a>
 </nav>
 
 <main>
 
-<!-- ================= PAGE HEADER ================= -->
-<section class="page-header">
-  <h1>Sedan Car Rentals</h1>
-  <p>Comfortable, fuel-efficient & perfect for city travel</p>
+<!-- ================= HERO ================= -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Sedan Car Rentals</h1>
+    <p>Comfortable, fuel-efficient & perfect for city travel</p>
+  </div>
 </section>
 
-<!-- ================= MAIN CONTENT ================= -->
-<section class="vehicle-section">
-  <h2>Our Sedan Fleet</h2>
-  <p>
-    Our sedan cars are designed for smooth city rides, business travel,
-    and comfortable family trips. They offer excellent fuel efficiency,
-    spacious interiors, and reliable performance.
-  </p>
+<!-- ================= CONTENT ================= -->
+<section class="fleet-section container">
 
-  <div class="vehicle-list">
+  <div class="section-title">
+    <h2>Our Sedan Fleet</h2>
+    <p>
+      Designed for smooth city rides, business travel, and comfortable family trips.
+      Enjoy excellent mileage, spacious interiors, and reliable performance.
+    </p>
+  </div>
 
-    <!-- Sedan 1 -->
-    <div class="vehicle-card">
-      <img src="assets/images/sedan.jpg" alt="Swift Dzire Sedan Car">
-      <h4>Swift Dzire</h4>
-      <p>
-        Budget-friendly sedan with great mileage,
-        ideal for daily commuting and city rides.
-      </p>
-      <p><strong>₹1,500 / day</strong></p>
-      <a href="dashboard/customer/bookings.html" class="book-btn">Book Now</a>
+  <div class="fleet-grid">
+
+    <!-- Card 1 -->
+    <div class="fleet-card">
+      <img src="assets/images/sedan.jpg" alt="Swift Dzire">
+      <div class="fleet-info">
+        <h4>Swift Dzire</h4>
+        <p>Budget-friendly sedan with great mileage, ideal for daily commuting.</p>
+        <span class="price">₹1,500 / day</span>
+        <a href="dashboard/customer/bookings.html" class="book-btn">Book Now</a>
+      </div>
     </div>
 
-    <!-- Sedan 2 -->
-    <div class="vehicle-card">
-      <img src="assets/images/sedan.jpg" alt="Honda Amaze Sedan Car">
-      <h4>Honda Amaze</h4>
-      <p>
-        Comfortable sedan with smooth driving experience,
-        suitable for family and office use.
-      </p>
-      <p><strong>₹1,600 / day</strong></p>
-      <a href="dashboard/customer/bookings.html" class="book-btn">Book Now</a>
+    <!-- Card 2 -->
+    <div class="fleet-card">
+      <img src="assets/images/sedan.jpg" alt="Honda Amaze">
+      <div class="fleet-info">
+        <h4>Honda Amaze</h4>
+        <p>Comfortable sedan with smooth driving experience for family & office.</p>
+        <span class="price">₹1,600 / day</span>
+        <a href="dashboard/customer/bookings.html" class="book-btn">Book Now</a>
+      </div>
     </div>
 
-    <!-- Sedan 3 -->
-    <div class="vehicle-card">
-      <img src="assets/images/sedan.jpg" alt="Hyundai Aura Sedan Car">
-      <h4>Hyundai Aura</h4>
-      <p>
-        Stylish compact sedan offering modern features,
-        excellent comfort, and fuel efficiency.
-      </p>
-      <p><strong>₹1,700 / day</strong></p>
-      <a href="dashboard/customer/bookings.html" class="book-btn">Book Now</a>
+    <!-- Card 3 -->
+    <div class="fleet-card">
+      <img src="assets/images/sedan.jpg" alt="Hyundai Aura">
+      <div class="fleet-info">
+        <h4>Hyundai Aura</h4>
+        <p>Stylish compact sedan with modern features and comfort.</p>
+        <span class="price">₹1,700 / day</span>
+        <a href="dashboard/customer/bookings.html" class="book-btn">Book Now</a>
+      </div>
     </div>
 
   </div>
 
-  <p class="vehicle-note">
-    Our sedans are available with flexible rental plans,
-    including daily, weekly, and monthly options.
+  <p class="fleet-note">
+    Flexible rental plans available — daily, weekly, and monthly options.
   </p>
+
 </section>
 
 </main>
@@ -97,19 +191,16 @@
 
     <div class="footer-column">
       <h4>Amirtha Car Rental</h4>
-      <p>
-        Amirtha Car Rental & Fleet Management provides reliable,
-        affordable, and premium vehicle rental services for
-        individuals and businesses.
-      </p>
+      <p>Reliable, affordable and premium car rental & fleet management solutions.</p>
     </div>
 
     <div class="footer-column">
       <h4>Quick Links</h4>
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="home-alt.html">Home Alt</a></li>
-        <li><a href="about.html">About Us</a></li>
+        <li><a href="index.html">Home page 1</a></li>
+        <li><a href="home-alt.html">Home Page 2</li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="fleet.html">Our fleet</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -126,7 +217,7 @@
     </div>
 
     <div class="footer-column">
-      <h4>Contact Info</h4>
+      <h4>Contact</h4>
       <p>📍 Madurai, Tamil Nadu</p>
       <p>📞 +91 98765 43210</p>
       <p>✉ amirthacarrental@gmail.com</p>
@@ -135,10 +226,9 @@
   </div>
 
   <div class="footer-bottom">
-    © 2026 Amirtha Car Rental & Fleet Management. All rights reserved.
+    © 2026 Amirtha Car Rental & Fleet Management
   </div>
-</footer>
-
+</footer>      
 <script src="assets/js/main.js"></script>
 </body>
 </html>

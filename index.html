@@ -8,182 +8,130 @@
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Main CSS -->
-  <link rel="stylesheet" href="assets/css/index.css">
-<link rel="stylesheet" href="assets/css/main.css">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- HERO + MODAL STYLES -->
+  <link rel="stylesheet" href="assets/css/main1.css">
+
+  <!-- Reviews Section Styles -->
   <style>
-    /* ================= HERO ================= */
-    .hero-home {
-      min-height: 100vh;
-      background:
-        linear-gradient(rgba(12, 11, 11, 0.945), rgba(92, 107, 122, 0.55)),
-        url("assets/images/car.jpg") center / cover no-repeat;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    body { font-family: 'Poppins', sans-serif; }
+
+    .reviews-section {
+      padding: 80px 20px;
+      background: #f7f9fc;
+    }
+
+    body.dark-mode .reviews-section {
+      background: #0b1220;
+    }
+
+    .reviews-title {
       text-align: center;
-      padding: 120px 20px 60px;
-      color: #f0f0f0;
+      margin-bottom: 50px;
     }
 
-    .hero-content {
-      max-width: 800px;
+    .reviews-title h2 {
+      font-weight: 700;
     }
 
-    .hero-content h1 {
-      font-size: 48px;
-      margin-bottom: 20px;
-    }
-
-    .hero-content p {
-      font-size: 18px;
-      line-height: 1.6;
-      color: #f7f7f7;
-      margin-bottom: 30px;
-    }
-
-    .get-book-btn {
-      padding: 14px 30px;
-      background: linear-gradient(135deg,#007cf0,#00dfd8);
-      border: none;
-      border-radius: 6px;
-      color: #fff;
-      font-size: 16px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .get-book-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(0,124,240,0.4);
-    }
-
-    /* ================= MODAL ================= */
-    .booking-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 3000;
-    }
-
-    .booking-modal.active {
-      display: flex;
-    }
-
-    .booking-box {
-      background: #fff;
-      width: 90%;
-      max-width: 500px;
+    .review-card {
+      background: #ffffff;
+      border-radius: 20px;
       padding: 30px;
-      border-radius: 10px;
-      position: relative;
-      animation: fadeUp 0.4s ease;
+      height: 100%;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .booking-box h3 {
-      margin-bottom: 20px;
-      color: #0a2540;
-    }
-
-    .booking-box input {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 15px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-    }
-
-    .booking-box button {
-      width: 100%;
-      padding: 12px;
-      background: linear-gradient(135deg,#007cf0,#00dfd8);
+    body.dark-mode .review-card {
+      background: #121c2f;
       color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-size: 16px;
     }
 
-    .close-modal {
-      position: absolute;
-      top: 10px;
-      right: 15px;
-      font-size: 22px;
-      cursor: pointer;
-      color: #555;
+    .review-card:hover {
+      transform: translateY(-6px);
     }
 
-    @media (max-width: 768px) {
-      .hero-content h1 { font-size: 32px; }
-      .hero-content p { font-size: 16px; }
+    .stars {
+      color: #fbbc04;
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .review-text {
+      font-size: 15px;
+      line-height: 1.6;
+      opacity: 0.9;
+      margin-bottom: 25px;
+    }
+
+    .review-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-user img {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .review-user h6 {
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .review-user span {
+      font-size: 12px;
+      color: #6c757d;
     }
   </style>
 </head>
 
 <body>
 
-<!-- ================= TOP BAR ================= -->
 <header class="top-bar">
   <div class="top-bar-inner">
-    <h4 class="logo"><b>Amirtha Car Rental</b></h4>
-    <span class="menu-icon" onclick="openMenu()">☰</span>
+    <div class="logo">Amirtha Car Rental</div>
+    <nav class="main-nav">
+      <a href="index.html" class="active">Home 1</a>
+      <a href="home-alt.html">Home 2</a>
+      <a href="about.html">About</a>
+      <a href="fleet.html">Our Fleet</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </nav>
   </div>
 </header>
 
-<!-- ================= SIDE MENU ================= -->
-<nav id="sideMenu" class="side-menu">
-  <span class="close-btn" onclick="closeMenu()">×</span>
-  <a href="index.html">Home Page 1</a>
-  <a href="home-alt.html">Home Page 2</a>
-  <a href="about.html">About Us</a>
-  <a href="fleet.html">Our Fleet</a>
-  <a href="services.html">Services</a>
-   <a href="blog.html">Blog</a>
-  <a href="contact.html">Contact</a>
-</nav>
 <main>
-<!-- ================= HERO SECTION ================= -->
+
 <section class="hero-alt">
   <h1>Home</h1>
-  <p>Welcome To Our  Amirtha Car Rental & Fleet Management</p>
+  <p>Welcome To Our Amirtha Car Rental & Fleet Management</p>
   <p>Reliable, affordable and premium car rental & fleet management solutions</p>
 </section>
 
-<!-- ================= HERO SECTION ================= -->
 <section class="hero-home">
+  <div class="hero-overlay"></div>
+
   <div class="hero-content">
     <h1>Car Rental & Fleet Management</h1>
-    <p>
-      “Reliable Car Rental & Fleet Management in Tamil Nadu”</p>
-      <p>Self-drive & chauffeur cars | Corporate fleet solutions</p>
+    <p class="hero-subtitle">
+      Reliable Car Rental & Fleet Management in Tamil Nadu
+    </p>
+    <p class="hero-desc">
+      Self-drive & chauffeur cars | Corporate fleet solutions
+    </p>
     <button class="get-book-btn" onclick="openBooking()">Get Book</button>
   </div>
 </section>
 
-<!-- ================= BOOKING MODAL ================= -->
-<div class="booking-modal" id="bookingModal">
-  <div class="booking-box">
-    <span class="close-modal" onclick="closeBooking()">×</span>
-    <h3>Book Your Car</h3>
-    <input type="text" placeholder="Full Name">
-    <input type="email" placeholder="Email">
-    <input type="text" placeholder="Phone Number">
-    <input type="text" placeholder="Pickup Location">
-    <input type="text" placeholder="drop Location">
-    <button>Submit Booking</button>
-  </div>
-</div>
 
-<!-- ================= TRUST SECTION ================= -->
 <section class="trust-section">
   <div class="trust-grid">
     <div class="trust-card">🚗 50+ Vehicles</div>
@@ -192,13 +140,10 @@
     <div class="trust-card">🛡 Fully Insured Cars</div>
   </div>
 </section>
-<!-- ================= BUSINESS SOLUTIONS ================= -->
+
 <section class="business-section">
   <h2>Business & Corporate Solutions</h2>
-  <p>
-    We provide end-to-end fleet solutions for companies, travel agencies,
-    institutions, and logistics providers.
-  </p>
+  <p>End-to-end fleet solutions for companies, institutions & logistics providers.</p>
   <ul class="business-list">
     <li>✔ Corporate employee transportation</li>
     <li>✔ Long-term fleet leasing</li>
@@ -206,7 +151,89 @@
     <li>✔ Goods & commercial vehicle rentals</li>
   </ul>
 </section>
-</div></
+
+<!-- ================= REVIEWS SECTION ================= -->
+<section class="reviews-section">
+  <div class="container">
+    <div class="reviews-title">
+      <h2>What Our Customers Say</h2>
+      <p>Trusted by hundreds of happy customers across Tamil Nadu</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">
+            “Excellent service! The car was clean, well maintained and the booking
+            process was very smooth.”
+          </p>
+          <div class="review-user">
+            <img src="https://i.pravatar.cc/100?img=12">
+            <div>
+              <h6>Arun Kumar</h6>
+              <span>IT Professional</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">
+            “Best car rental service in Madurai. Very professional drivers and
+            affordable pricing.”
+          </p>
+          <div class="review-user">
+            <img src="https://i.pravatar.cc/100?img=32">
+            <div>
+              <h6>Meena Raj</h6>
+              <span>Business Owner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="review-card">
+          <div class="stars">★★★★☆</div>
+          <p class="review-text">
+            “Perfect for corporate travel. On-time service and excellent customer
+            support.”
+          </p>
+          <div class="review-user">
+            <img src="https://i.pravatar.cc/100?img=56">
+            <div>
+              <h6>Suresh V</h6>
+              <span>Corporate Client</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKING MODAL ================= -->
+<div class="booking-modal" id="bookingModal">
+  <div class="booking-box">
+    <h3>Book Your Car</h3>
+    <form id="bookingForm">
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="tel" placeholder="Mobile Number" required>
+      <input type="text" placeholder="Pickup Location" required>
+      <input type="text" placeholder="Drop Location" required>
+      <div class="modal-actions">
+        <button type="submit">Submit Booking</button><br><br>
+        <button type="button" class="close-btn" onclick="closeBooking()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+</main>
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
   <div class="footer-container">
@@ -219,8 +246,10 @@
     <div class="footer-column">
       <h4>Quick Links</h4>
       <ul>
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html">Home page 1</a></li>
+        <li><a href="home-alt.html">Home Page 2</li>
         <li><a href="about.html">About</a></li>
+        <li><a href="fleet.html">Our fleet</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -249,15 +278,24 @@
     © 2026 Amirtha Car Rental & Fleet Management
   </div>
 </footer>
-
-<script src="assets/js/main.js"></script>
-
 <script>
   function openBooking() {
     document.getElementById("bookingModal").classList.add("active");
   }
   function closeBooking() {
     document.getElementById("bookingModal").classList.remove("active");
+  }
+  document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Booking submitted successfully!");
+    closeBooking();
+    this.reset();
+  });
+  const toggleBtn = document.querySelector(".theme-toggle");
+  function toggleTheme() {
+    document.body.classList.toggle("dark-mode");
+    toggleBtn.textContent =
+      document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
   }
 </script>
 

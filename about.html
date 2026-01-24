@@ -2,110 +2,437 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Amirtha Car Rental & Fleet Management</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
+  <title>About | Amirtha Car Rental</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/main1.css">
+    
+  <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/main.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    /* ========== THEME VARIABLES ========== */
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --border: #e5e7eb;
+    }
+
+    body.dark {
+      --bg: #0b1220;
+      --card: #111827;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1f2933;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ========== HEADER ========== */
+    .top-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .main-nav a {
+      font-size: 14px;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .main-nav a.active,
+    .main-nav a:hover {
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+      font-size: 18px;
+      margin-left: 10px;
+      background: none;
+      border: none;
+    }
+
+    /* ========== HERO ========== */
+    .about-hero {
+      min-height: 60vh;
+      background:
+        linear-gradient(rgba(15,23,42,.75), rgba(15,23,42,.75)),
+        url("assets/images/about.jpg") center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      color: #fff;
+    }
+
+    .about-hero h1 {
+      font-size: 46px;
+      margin-bottom: 10px;
+    }
+
+    .about-hero p {
+      max-width: 700px;
+      opacity: .9;
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 70px 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    /* ========== CARDS ========== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .about-card {
+      background: var(--card);
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+    }
+
+    .about-card h3 {
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .about-card ul {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .about-card li {
+      margin: 8px 0;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 50px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 10px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .about-hero h1 {
+        font-size: 32px;
+      }
+      .main-nav {
+        display: none;
+      }
+    }
+    /* Fleet Management Expertise Section */
+.fleet-expertise {
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, #0f172a, #020617);
+  border-radius: 16px;
+  color: #f8fafc;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Heading */
+.fleet-expertise h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+}
+
+/* Paragraph */
+.fleet-expertise p {
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  line-height: 1.8;
+  color: #e5e7eb;
+  max-width: 900px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .fleet-expertise {
+    margin: 3rem 1rem;
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .fleet-expertise {
+    padding: 2rem 1.25rem;
+    border-radius: 12px;
+  }
+
+  .fleet-expertise h3 {
+    margin-bottom: 1rem;
+  }
+}
+/* Why Choose Us Section */
+.why-choose-us {
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 3rem 2rem;
+  background: #020617;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  color: #f8fafc;
+}
+
+/* Heading */
+.why-choose-us h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #38bdf8;
+  text-align: center;
+}
+
+/* List layout */
+.choose-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+  padding: 0;
+  margin: 0;
+}
+
+/* List item card */
+.choose-list li {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  padding: 1.2rem 1.5rem;
+  border-radius: 12px;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.6;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Check icon */
+.choose-list li::before {
+  content: "✔";
+  color: #22c55e;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+/* Hover effect */
+.choose-list li:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .why-choose-us {
+    margin: 3rem 1rem;
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .choose-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
 </head>
+
 <body>
-   <!-- ================= TOP BAR ================= -->
+
 <header class="top-bar">
   <div class="top-bar-inner">
-    <h4 class="logo"><b>Amirtha Car Rental</b></h4>
-    <span class="menu-icon" onclick="openMenu()">☰</span>
+    <div class="logo">Amirtha Car Rental</div>
+
+    <nav class="main-nav">
+      <a href="index.html">Home 1</a>
+      <a href="home-alt.html">Home 2</a>
+      <a href="about.html" class="active">About</a>
+      <a href="fleet.html">Fleet</a>
+      <a href="services.html">Services</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </nav>
   </div>
 </header>
-<!-- ================= SIDE MENU ================= -->
-<nav id="sideMenu" class="side-menu">
-  <span class="close-btn" onclick="closeMenu()">×</span>
-  <a href="index.html">Home Page 1</a>
-  <a href="home-alt.html">Home page 2</a>
-  <a href="about.html">About Us</a>
-  <a href="fleet.html">Fleet Management</a>
-  <a href="services.html">Services</a>
-  <a href="blog.html">Blog</a>
-  <a href="contact.html">Contact</a>
-</nav>
-   <main class="content">
 
-  <center><div class="about-page-bg">
+<section class="about-hero">
+  <h1>About Us</h1>
+  <p>Trusted mobility solutions with a focus on safety, comfort, and reliability.</p>
+</section>
 
-    <h1 style="color:#fff;">About </h1>
-    <p style="color:#ddd;">
-      Trusted mobility solutions with a focus on safety, comfort, and reliability.
-    </p>
-  </div></center>
-</main>
+<section class="fleet-expertise">
+  <h3>Fleet Management Expertise</h3>
+  <p>
+    Our fleet management system is designed to help businesses monitor vehicle
+    availability, bookings, maintenance schedules, and usage analytics from a
+    single platform. This ensures operational efficiency, cost control, and
+    maximum vehicle utilization.
+  </p>
+</section>
+<section>
+  <div class="container">
+    <div class="about-grid">
+  <div class="about-card">
+        <h3>Mission & Values</h3>
+        <ul>
+          <li>✔ Safe & reliable vehicles</li>
+          <li>✔ Transparent pricing</li>
+          <li>✔ Customer-first approach</li>
+          <li>✔ Technology-driven fleet management</li>
+        </ul>
+      </div>
 
-  <!-- OUR STORY -->
-  <section class="about-section">
-    <h3>Our Story</h3>
-    <p>
-      Founded with a vision to simplify transportation, Amirtha Car Rental
-      began with a small fleet and a strong focus on customer satisfaction.
-      Over time, we expanded our services to include professional fleet
-      management solutions for corporate and long-term clients.
-    </p>
-  </section>
+      <div class="about-card">
+        <h3>What We Offer</h3>
+        <ul>
+          <li>🚗 Self-drive & chauffeur rentals</li>
+          <li>🏢 Corporate & long-term leasing</li>
+          <li>✈ Airport pickup & drop</li>
+          <li>📅 Flexible rental plans</li>
+        </ul>
+      </div>
 
-  <!-- MISSION & VALUES -->
-  <section class="about-section">
-    <h3>Our Mission & Values</h3>
-    <ul>
-      <li>✔ Deliver safe and reliable vehicles</li>
-      <li>✔ Maintain transparency in pricing</li>
-      <li>✔ Ensure customer comfort and satisfaction</li>
-      <li>✔ Use technology to improve fleet efficiency</li>
-    </ul>
-  </section>
+     
+<div class="about-card">
+        <h3>Trusted by Customers & Businesses</h3>
+<p>
+With hundreds of satisfied customers and growing corporate partnerships,
+Amirtha Car Rental continues to expand its fleet and service offerings.
+Our commitment to quality and reliability has helped us build long-lasting
+relationships with clients across multiple industries.
+</p>
+      </div>
+       </div>
+  </div>
+</section>
+      <section class="why-choose-us">
+  <h3>Why Choose Us?</h3>
+  <ul class="choose-list">
+    <li>Wide range of well-maintained vehicles</li>
+    <li>Easy booking and management process</li>
+    <li>Reliable customer and technical support</li>
+    <li>Flexible pricing plans</li>
+    <li>Trusted by individual and corporate clients</li>
+    <li>Secure and future-ready fleet platform</li>
+  </ul>
+      </section>
+   
 
-  <!-- WHAT WE OFFER -->
-  <section class="about-section">
-    <h3>What We Offer</h3>
-    <p>
-      We provide a wide range of car rental and fleet services including:
-    </p>
-    <ul>
-      <li>🚗 Self-drive and chauffeur-driven rentals</li>
-      <li>🏢 Corporate and long-term fleet solutions</li>
-      <li>✈ Airport pickup and drop services</li>
-      <li>📅 Flexible daily, weekly, and monthly plans</li>
-    </ul>
-  </section>
-
-  <!-- WHY CHOOSE US -->
-  <section class="about-section">
-    <h3>Why Choose Amirtha?</h3>
-    <ul>
-      <li>✔ Well-maintained vehicles</li>
-      <li>✔ Easy booking process</li>
-      <li>✔ Professional customer support</li>
-      <li>✔ Trusted by individual & business clients</li>
-    </ul>
-  </section>
-</main>
+<!-- ================= FOOTER ================= -->
 <footer class="site-footer">
   <div class="footer-container">
 
     <div class="footer-column">
       <h4>Amirtha Car Rental</h4>
-      <p>
-        Amirtha Car Rental & Fleet Management provides reliable,
-        affordable, and premium vehicle rental services for
-        individuals and businesses.
-      </p>
+      <p>Reliable, affordable and premium car rental & fleet management solutions.</p>
     </div>
 
     <div class="footer-column">
       <h4>Quick Links</h4>
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="home-alt.html">Home Alt</a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="fleet.html">Fleet Management</a></li>
+        <li><a href="index.html">Home page 1</a></li>
+        <li><a href="home-alt.html">Home Page 2</li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="fleet.html">Our fleet</a></li>
         <li><a href="services.html">Services</a></li>
-        <li><a href="blog.html">Blog</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -119,10 +446,9 @@
         <li><a href="commercial.html">Commercial Vehicles</a></li>
       </ul>
     </div>
-  
 
     <div class="footer-column">
-      <h4>Contact Info</h4>
+      <h4>Contact</h4>
       <p>📍 Madurai, Tamil Nadu</p>
       <p>📞 +91 98765 43210</p>
       <p>✉ amirthacarrental@gmail.com</p>
@@ -131,12 +457,24 @@
   </div>
 
   <div class="footer-bottom">
-    © 2026 Amirtha Car Rental & Fleet Management. All rights reserved.
+    © 2026 Amirtha Car Rental & Fleet Management
   </div>
 </footer>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/main.js"></script>
+<script>
+  function toggleTheme() {
+    document.body.classList.toggle("dark");
+    localStorage.setItem(
+      "theme",
+      document.body.classList.contains("dark") ? "dark" : "light"
+    );
+  }
+
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+</script>
+
 </body>
 </html>

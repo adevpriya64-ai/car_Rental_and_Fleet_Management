@@ -2,165 +2,321 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Fleet Management Dashboard | Amirtha Car Rental</title>
+  <title>Amirtha Car Rental & Fleet Management</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fleet management dashboard for Amirtha Car Rental. Manage vehicles, bookings, pricing and analytics with ease.">
-  <link rel="stylesheet" href="assets/css/main.css">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main1.css">
+  <style>
+    :root {
+      --bg-light: #f8fafc;
+      --bg-dark: #020617;
+      --text-light: #0f172a;
+      --text-dark: #f8fafc;
+      --primary: #38bdf8;
+      --card-light: #ffffff;
+      --card-dark: #0f172a;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark-mode {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    /* ================= HEADER ================= */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--card-light);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      z-index: 2000;
+      transition: background 0.3s;
+    }
+
+    body.dark-mode .top-bar {
+      background: var(--card-dark);
+    }
+
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .main-nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: 0.3s;
+    }
+
+    .main-nav a:hover::after,
+    .main-nav a.active::after {
+      width: 100%;
+    }
+
+    .theme-toggle {
+      border: none;
+      background: var(--primary);
+      color: #000;
+      padding: 6px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    main {
+      margin-top: 100px;
+    }
+
+    /* ================= HERO ================= */
+    .about-page-bg {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+      url('https://images.unsplash.com/photo-1503376780353-7e6692767b70') center/cover no-repeat;
+      padding: 80px 20px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .about-page-bg h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 15px;
+    }
+
+    .about-page-bg p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    /* ================= SECTIONS ================= */
+    section {
+      padding: 70px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .section-desc {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    /* ================= FLEET CARDS ================= */
+    .fleet-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .fleet-card {
+      text-align: center;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--card-light);
+      color: inherit;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark-mode .fleet-card {
+      background: var(--card-dark);
+    }
+
+    .fleet-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 40px rgba(56,189,248,0.3);
+    }
+
+    /* ================= SERVICES GRID ================= */
+    .fleet-services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .fleet-service-card {
+      background: var(--card-light);
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    body.dark-mode .fleet-service-card {
+      background: var(--card-dark);
+    }
+
+    .fleet-service-card:hover {
+      transform: translateY(-6px);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: #020617;
+      color: #cbd5f5;
+      padding: 60px 20px 20px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .footer-column h4 {
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-column ul li a {
+      color: #cbd5f5;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- ================= TOP BAR ================= -->
 <header class="top-bar">
   <div class="top-bar-inner">
-    <h4 class="logo"><b>Amirtha Car Rental</b></h4>
-    <span class="menu-icon" onclick="openMenu()">☰</span>
+    <div class="logo">Amirtha Car Rental</div>
+
+    <nav class="main-nav">
+      <a href="index.html">Home 1</a>
+      <a href="home-alt.html">Home 2</a>
+      <a href="about.html">About</a>
+      <a href="fleet.html" class="active">Fleet</a>
+      <a href="services.html">Services</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+    </nav>
   </div>
 </header>
-   <main class="content">
-  <center><div class="about-page-bg">
-    <h1 style="color:#fff;">Our Fleet Management</h1>
-    <p style="color:#ddd;">
-            Our fleet management services are designed to ensure safety, efficiency,
-      cost control, and seamless operations for businesses and individuals.
+
+<main>
+  <div class="about-page-bg">
+    <h1>Our Fleet Management</h1>
+    <p>
+      Our fleet management services are designed to ensure safety, efficiency,
+      cost control, and seamless operations.
     </p>
-  </div></center>
+  </div>
 </main>
 
-<!-- ================= SIDE MENU ================= -->
-<nav id="sideMenu" class="side-menu">
-  <span class="close-btn" onclick="closeMenu()">×</span>
-  <a href="index.html">Home Page 1</a>
-  <a href="home-alt.html">Home page 2</a>
-  <a href="about.html">About Us</a>
-  <a href="fleet.html">Fleet Management</a>
-  <a href="services.html">Services</a>
-  <a href="blog.html">Blog</a>
-  <a href="contact.html">Contact</a>
-</nav>
-
-
-<!-- ================= OUR FLEET (NEW SECTION) ================= -->
 <section class="fleet-section">
-  <div class="container">
-    <h2 class="section-title">
-      <span class="title-bar"></span>
-      Our Fleet
-    </h2>
+  <h2 class="section-title">Our Fleet</h2>
+  <p class="section-desc">
+    Sedans, SUVs, luxury and commercial vehicles maintained to the highest standards.
+  </p>
 
-    <p class="section-desc">
-      Our fleet consists of sedans, SUVs, luxury and commercial vehicles that are
-      regularly serviced and inspected for safety and performance.
-    </p>
-
-    <div class="fleet-cards">
-      <a href="sedans.html" class="fleet-card">Sedans</a>
-      <a href="suvs.html" class="fleet-card">SUVs</a>
-      <a href="luxury.html" class="fleet-card">Luxury Cars</a>
-      <a href="commercial.html" class="fleet-card">Commercial Vehicles</a>
-    </div>
+  <div class="fleet-cards container">
+    <a href="sedans.html" class="fleet-card">Sedans</a>
+    <a href="suvs.html" class="fleet-card">SUVs</a>
+    <a href="luxury.html" class="fleet-card">Luxury Cars</a>
+    <a href="commercial.html" class="fleet-card">Commercial Vehicles</a>
   </div>
 </section>
+
 <section class="fleet-services-section">
-  <div class="container">
-    <center><h2>Reliable Fleet Management Services</h2></center>
-    <p class="section-subtitle">
-      Our fleet management services are designed to ensure safety, efficiency,
-      cost control, and seamless operations for businesses and individuals.
-    </p>
+  <h2 class="section-title">Reliable Fleet Management Services</h2>
 
-    <div class="fleet-services-grid">
-
-      <div class="fleet-service-card">
-        <h4>🚗 Vehicle Tracking & Monitoring</h4>
-        <p>
-          Real-time GPS tracking helps monitor vehicle location, route efficiency,
-          and ensures complete operational transparency.
-        </p>
-      </div>
-
-      <div class="fleet-service-card">
-        <h4>🛠 Preventive Maintenance Services</h4>
-        <p>
-          Scheduled vehicle inspections and timely maintenance reduce breakdowns
-          and extend vehicle lifespan.
-        </p>
-      </div>
-
-      <div class="fleet-service-card">
-        <h4>📅 Smart Booking & Scheduling</h4>
-        <p>
-          Efficient booking management avoids conflicts and ensures vehicles are
-          available when customers need them.
-        </p>
-      </div>
-
-      <div class="fleet-service-card">
-        <h4>💰 Fuel & Cost Management</h4>
-        <p>
-          Monitoring fuel usage and expenses helps reduce operational costs
-          and improves profitability.
-        </p>
-      </div>
-
-      <div class="fleet-service-card">
-        <h4>👨‍✈️ Driver Management</h4>
-        <p>
-          Tracks driver performance, working hours, licenses,
-          and promotes safe driving behavior.
-        </p>
-      </div>
-
-      <div class="fleet-service-card">
-        <h4>🛡 Safety & Compliance Management</h4>
-        <p>
-          Ensures vehicles meet legal requirements including insurance,
-          pollution certificates, and regulatory compliance.
-        </p>
-      </div>
-
-      <div class="fleet-service-card">
-        <h4>📊 Reports & Performance Analytics</h4>
-        <p>
-          Detailed reports on vehicle usage, revenue, and efficiency
-          support data-driven decisions.
-        </p>
-      </div>
-
-      <div class="fleet-service-card">
-        <h4>🚚 Fleet Optimization Solutions</h4>
-        <p>
-          Improves route planning, vehicle allocation, and asset utilization
-          for maximum operational efficiency.
-        </p>
-      </div>
-
-      <div class="fleet-service-card">
-        <h4>😊 Customer Support & Service Quality</h4>
-        <p>
-          Dedicated support ensures quick issue resolution and
-          reliable service delivery.
-        </p>
-      </div>
-    </div>
+  <div class="fleet-services-grid container">
+    <div class="fleet-service-card">🚗 Vehicle Tracking & Monitoring</div>
+    <div class="fleet-service-card">🛠 Preventive Maintenance</div>
+    <div class="fleet-service-card">📅 Smart Booking</div>
+    <div class="fleet-service-card">💰 Fuel & Cost Management</div>
+    <div class="fleet-service-card">👨‍✈️ Driver Management</div>
+    <div class="fleet-service-card">🛡 Safety & Compliance</div>
+    <div class="fleet-service-card">📊 Reports & Analytics</div>
+    <div class="fleet-service-card">🚚 Fleet Optimization</div>
+    <div class="fleet-service-card">😊 Customer Support</div>
   </div>
 </section>
+
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
   <div class="footer-container">
 
     <div class="footer-column">
       <h4>Amirtha Car Rental</h4>
-      <p>
-        Reliable, affordable and premium car rental & fleet management
-        solutions for individuals and businesses.
-      </p>
+      <p>Reliable, affordable and premium car rental & fleet management solutions.</p>
     </div>
+
     <div class="footer-column">
       <h4>Quick Links</h4>
       <ul>
-        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html">Home page 1</a></li>
+        <li><a href="home-alt.html">Home Page 2</li>
         <li><a href="about.html">About</a></li>
+        <li><a href="fleet.html">Our fleet</a></li>
         <li><a href="services.html">Services</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -188,10 +344,23 @@
   <div class="footer-bottom">
     © 2026 Amirtha Car Rental & Fleet Management
   </div>
-
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/main.js"></script>
+<script>
+  const toggleBtn = document.querySelector(".theme-toggle");
+
+  function toggleTheme() {
+    document.body.classList.toggle("dark-mode");
+    toggleBtn.textContent =
+      document.body.classList.contains("dark-mode") ? "☀️" : "🌙";
+    localStorage.setItem("theme",
+      document.body.classList.contains("dark-mode") ? "dark" : "light");
+  }
+
+  if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+    toggleBtn.textContent = "☀️";
+  }
+</script>
 
 </body>
 </html>
